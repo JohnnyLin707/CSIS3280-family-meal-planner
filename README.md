@@ -2,6 +2,8 @@
 
 A Laravel 12 term project that helps a family plan lunches and dinners and maintain a shopping list for each plan.
 
+https://johnnylin707.github.io/CSIS3280-family-meal-planner/
+
 ## Features
 
 - Laravel 12 with MySQL or MariaDB
