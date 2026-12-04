@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Meal Planner — CSIS 3280 Term Project Report</title>
+  <style>
+    :root {
+      --ink: #3f3a32;
+      --muted: #7b7468;
+      --line: #ded5c4;
+      --brand: #8a5a2b;
+      --brand-dark: #5b3a1f;
+      --accent: #6b8f5e;
+      --paper: #ffffff;
+      --soft: #f7f1e3;
+      --code-bg: #f1e8d5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #ffffff;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .document {
+      max-width: 960px;
+      margin: 32px auto;
+      background: var(--paper);
+      box-shadow: 0 18px 45px rgba(91, 58, 31, 0.14);
+    }
+
+    .cover {
+      min-height: 820px;
+      padding: 80px 72px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(150deg, #5b3a1f 0%, #9b6b3f 58%, #6f8f63 130%);
+      color: #ffffff;
+      page-break-after: always;
+    }
+
+    .cover .course {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border: 1px solid rgba(255,253,248,0.45);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(255,253,248,0.12);
+    }
+
+    .cover h1 {
+      margin: 32px 0 8px;
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .cover .subtitle {
+      margin: 0 0 52px;
+      font-size: 21px;
+      font-weight: 400;
+      color: #f7e7cd;
+    }
+
+    .cover .meta {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    .cover .meta th,
+    .cover .meta td {
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255,253,248,0.3);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cover .meta th {
+      width: 220px;
+      color: #f2d7b3;
+      font-weight: 700;
+    }
+
+    .cover .footer {
+      margin-top: auto;
+      padding-top: 44px;
+      font-size: 13px;
+      color: #f2d7b3;
+    }
+
+    main { padding: 50px 68px 64px; }
+
+    section { margin-bottom: 46px; }
+
+    h2 {
+      margin: 0 0 16px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--brand);
+      color: var(--brand-dark);
+      font-size: 25px;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      color: var(--brand-dark);
+      font-size: 18px;
+    }
+
+    p { margin: 0 0 14px; }
+
+    .lead {
+      font-size: 16.5px;
+      color: #4c453b;
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      color: #7c4a21;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+    }
+
+    table {
+      width: 100%;
+      margin: 18px 0 24px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--soft);
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) { background: #fdfaf3; }
+
+    figure {
+      margin: 20px 0 6px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--soft);
+    }
+
+    figure svg { width: 100%; height: auto; display: block; }
+
+    figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .note {
+      margin: 20px 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: #eef3e6;
+      color: #3f5b34;
+    }
+
+    .note p:last-child { margin-bottom: 0; }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .document { margin: 0; max-width: none; box-shadow: none; }
+      main { padding: 34px 44px; }
+      section { page-break-inside: avoid; }
+      .cover { min-height: 100vh; padding: 70px 60px; }
+      table, figure { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 720px) {
+      .cover { padding: 52px 26px; min-height: 700px; }
+      .cover h1 { font-size: 36px; }
+      main { padding: 34px 22px 46px; }
+      table { font-size: 12px; }
+      .cover .meta th { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="document">
+
+    <header class="cover">
+      <span class="course">CSIS 3280 · Web Backend Development · Term Project</span>
+      <h1>Family Meal Planner</h1>
+      <p class="subtitle">A simple Laravel app for planning family meals and shopping.</p>
+
+      <table class="meta">
+        <tbody>
+          <tr>
+            <th>Project title</th>
+            <td>Family Meal Planner</td>
+          </tr>
+          <tr>
+            <th>Course</th>
+            <td>CSIS 3280 — Web Backend Development</td>
+          </tr>
+          <tr>
+            <th>Semester</th>
+            <td>Fall 2026</td>
+          </tr>
+          <tr>
+            <th>Team member</th>
+            <td>Jinran Lin</td>
+          </tr>
+          <tr>
+            <th>Student ID</th>
+            <td>300395016</td>
+          </tr>
+          <tr>
+            <th>Report date</th>
+            <td>December 2026</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="footer">
+        A short project report submitted for CSIS 3280.
+      </div>
+    </header>
+
+    <main>
+      <section id="introduction">
+        <h2>1. Introduction</h2>
+        <p class="lead">Family Meal Planner is a Laravel 12 web application developed to support family meal planning. The system allows users to create lunch and dinner plans, record the estimated budget and number of servings, and maintain a shopping list for each plan. It addresses the common problem of inconsistent meal preparation and forgotten grocery items by replacing informal planning with a structured online workflow.</p>
+        <p>Access to the system is divided into two roles. Public visitors may view the home page, while authenticated users can modify data. A member can create and manage only their own meal plans, whereas an administrator can review and manage all plans, shopping items and user accounts. This separation is implemented through Laravel authentication, a <code>role</code> field on the user model and middleware-based route protection, demonstrating a practical approach to access control.</p>
+        <p>The application includes 57 seed food records from Chinese, Hong Kong, Indonesian, Malaysian, Singaporean and Thai cuisines. These records provide realistic demonstration data and also support the recipe lookup feature. The home page presents eight upcoming meal plans, of which at least three are Indonesian dishes, so the required home-page behaviour is demonstrated consistently.</p>
+      </section>
+
+      <section id="project-description">
+        <h2>2. Project Description and Data Model</h2>
+        <p>The data model consists of three main Eloquent models: <code>User</code>, <code>MealPlan</code> and <code>ShoppingItem</code>. The <code>User</code> model stores account details, including name, email address, hashed password and role. The <code>MealPlan</code> model represents the central planning entity and contains the owner reference, title, meal type, cuisine, planned date, budget, servings, cooked status, notes and optional image path. The <code>ShoppingItem</code> model stores the ingredients required for a particular meal plan, including name, quantity, unit, category and purchased status.</p>
+        <p>The entities are connected by two one-to-many relationships. A user may own many meal plans, and each meal plan belongs to one user. A meal plan may contain many shopping items, and each shopping item belongs to one meal plan. These relationships are defined in Eloquent and enforced in the database through foreign keys with <code>cascadeOnDelete()</code>. As a result, deleting a meal plan also removes its related shopping items, and deleting a user removes the associated plans.</p>
+        <p>The application follows the Model-View-Controller structure provided by Laravel. Routes direct requests to controllers, Form Requests validate input before it reaches the models, Eloquent handles database operations, and Blade views render the user interface. Shared form partials are used by the create and edit pages to maintain consistent validation feedback and layout across the application.</p>
+
+        <h3>Entity Relationship Diagram</h3>
+        <figure>
+          <svg viewBox="0 0 1120 510" role="img" aria-label="Entity relationship diagram for users, meal_plans and shopping_items">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L9,3 z" fill="#8a5a2b"></path>
+              </marker>
+              <style>
+                .box { fill: #ffffff; stroke: #8a5a2b; stroke-width: 2; }
+                .box2 { fill: #ffffff; stroke: #6b8f5e; stroke-width: 2; }
+                .box3 { fill: #ffffff; stroke: #b07a35; stroke-width: 2; }
+                .title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #5b3a1f; }
+                .field { font: 14px Consolas, "Courier New", monospace; fill: #4c453b; }
+                .fk { font: 700 14px Consolas, "Courier New", monospace; fill: #a33b2a; }
+                .rel { font: 700 14px "Segoe UI", Arial, sans-serif; fill: #8a5a2b; }
+                .line { stroke: #8a5a2b; stroke-width: 2.5; }
+                .hint { font: 13px "Segoe UI", Arial, sans-serif; fill: #7b7468; }
+              </style>
+            </defs>
+
+            <rect class="box" x="40" y="110" width="270" height="310" rx="12"></rect>
+            <text class="title" x="62" y="145">users</text>
+            <text class="field" x="62" y="185">PK  id</text>
+            <text class="field" x="62" y="220">    name</text>
+            <text class="field" x="62" y="255">    email</text>
+            <text class="field" x="62" y="290">    password</text>
+            <text class="fk" x="62" y="325">    role (admin|member)</text>
+            <text class="field" x="62" y="360">    created_at</text>
+            <text class="field" x="62" y="395">    updated_at</text>
+
+            <rect class="box2" x="410" y="70" width="310" height="390" rx="12"></rect>
+            <text class="title" x="432" y="105">meal_plans</text>
+            <text class="field" x="432" y="145">PK  id</text>
+            <text class="fk" x="432" y="185">FK  user_id</text>
+            <text class="fk" x="432" y="215">    → users.id</text>
+            <text class="field" x="432" y="250">    title</text>
+            <text class="field" x="432" y="280">    meal_type</text>
+            <text class="field" x="432" y="310">    cuisine</text>
+            <text class="field" x="432" y="340">    planned_date</text>
+            <text class="field" x="432" y="370">    budget / servings</text>
+            <text class="field" x="432" y="400">    is_cooked</text>
+            <text class="field" x="432" y="430">    notes / image_path</text>
+
+            <rect class="box3" x="820" y="120" width="270" height="310" rx="12"></rect>
+            <text class="title" x="842" y="155">shopping_items</text>
+            <text class="field" x="842" y="195">PK  id</text>
+            <text class="fk" x="842" y="235">FK  meal_plan_id</text>
+            <text class="fk" x="842" y="265">    → meal_plans.id</text>
+            <text class="field" x="842" y="300">    name</text>
+            <text class="field" x="842" y="330">    quantity / unit</text>
+            <text class="field" x="842" y="360">    category</text>
+            <text class="field" x="842" y="390">    is_bought</text>
+
+            <line class="line" x1="310" y1="245" x2="410" y2="245" marker-end="url(#arrow)"></line>
+            <text class="rel" x="360" y="230">1 : N</text>
+
+            <line class="line" x1="720" y1="245" x2="820" y2="245" marker-end="url(#arrow)"></line>
+            <text class="rel" x="770" y="230">1 : N</text>
+
+            <text class="hint" x="40" y="480">PK = primary key · FK = foreign key · 1 : N = one-to-many · deletes cascade from parent to child.</text>
+          </svg>
+          <figcaption>Figure 1. The three tables, their keys and their one-to-many links.</figcaption>
+        </figure>
+      </section>
+
+      <section id="technology-stack">
+        <h2>3. Technology Stack</h2>
+        <p>We used a fairly standard Laravel 12 setup. PHP 8.2+ and Laravel handle routing, controllers, Eloquent, Blade, validation, sessions and middleware. MySQL or MariaDB stores the data. Composer installs the PHP packages, and npm with Vite builds the front-end assets. The pages use Bootstrap 5, which comes with the Laravel UI scaffolding.</p>
+        <p>The main library added on top of base Laravel is <code>laravel/ui</code> 4.x. It gives us the login and registration views, the auth controllers and the <code>Auth::routes()</code> helper. The only third-party API is Spoonacular, which we use for recipe suggestions.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>What we used</th>
+              <th>Why it is there</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Backend</td>
+              <td>PHP 8.2+, Laravel 12</td>
+              <td>The main framework for routes, MVC, validation and database work.</td>
+            </tr>
+            <tr>
+              <td>Database</td>
+              <td>MySQL / MariaDB</td>
+              <td>Stores users, meal plans, shopping items and sessions.</td>
+            </tr>
+            <tr>
+              <td>Auth and UI</td>
+              <td>laravel/ui 4.x, Bootstrap 5</td>
+              <td>Login scaffolding and a clean, responsive layout.</td>
+            </tr>
+            <tr>
+              <td>Front-end build</td>
+              <td>npm, Vite, Axios</td>
+              <td>Builds assets and sends the recipe lookup request.</td>
+            </tr>
+            <tr>
+              <td>External API</td>
+              <td>Spoonacular</td>
+              <td>Finds a recipe by seed dish name.</td>
+            </tr>
+            <tr>
+              <td>Checks and source</td>
+              <td>PHPUnit, Git and GitHub</td>
+              <td>Testing command and version control.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="features">
+        <h2>4. Features and Why They Help</h2>
+        <p>The login system is the gate. Visitors can see the home page, but they need an account to change data. A member only sees their own plans, and an admin sees everything. We also added a check in <code>MealPlanController</code> so a member cannot open someone else's plan by typing its ID. This is a small detail, but it makes the app much safer.</p>
+        <p>The main feature is the meal plan. You can add a title, meal type, cuisine, date, budget, servings, notes and image. Each plan has its own shopping list, where you add items, quantity, unit and category, then tick them off. Because the two tables are linked, deleting a plan also clears its items. So the app feels like one tool, not two unrelated CRUD pages.</p>
+        <p>The admin panel is the control room. Here you can manage every plan, item and user. It is also handy for the marker, because the seeded data can be checked quickly from one place. The dashboard gives a quick count of users, plans and shopping items.</p>
+        <p>The recipe lookup is the extra feature. Type a seed dish name and the app asks Spoonacular for a recipe, then fills the title, notes and image in the form. If there is no API key or the service is down, the app falls back to a local suggestion, so the demo does not break. Results are cached for ten minutes. On top of that, the home page always shows eight upcoming plans with at least three Indonesian dishes.</p>
+      </section>
+
+      <section id="responsibilities">
+        <h2>5. Member Responsibilities</h2>
+        <p>This was a one-person project, so Jinran Lin (300395016) built every part of it. The table below simply maps each required piece to the same member.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Files or classes</th>
+              <th>Responsible member</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Models</td>
+              <td><code>User</code>, <code>MealPlan</code>, <code>ShoppingItem</code></td>
+              <td>Jinran Lin (300395016)</td>
+            </tr>
+            <tr>
+              <td>Member views</td>
+              <td><code>home/index</code>, <code>meal-plan/*</code>, <code>shopping-item/*</code></td>
+              <td>Jinran Lin (300395016)</td>
+            </tr>
+            <tr>
+              <td>Auth views</td>
+              <td><code>auth/login</code>, <code>auth/register</code>, <code>auth/passwords/*</code></td>
+              <td>Jinran Lin (300395016)</td>
+            </tr>
+            <tr>
+              <td>Admin views</td>
+              <td><code>admin/dashboard</code>, <code>admin/meal-plan/*</code>, <code>admin/shopping-item/*</code>, <code>admin/user/*</code></td>
+              <td>Jinran Lin (300395016)</td>
+            </tr>
+            <tr>
+              <td>Member controllers</td>
+              <td><code>HomeController</code>, <code>MealPlanController</code>, <code>ShoppingItemController</code></td>
+              <td>Jinran Lin (300395016)</td>
+            </tr>
+            <tr>
+              <td>Admin controllers</td>
+              <td><code>Admin\DashboardController</code>, <code>Admin\MealPlanController</code>, <code>Admin\ShoppingItemController</code>, <code>Admin\UserController</code></td>
+              <td>Jinran Lin (300395016)</td>
+            </tr>
+            <tr>
+              <td>Auth controllers</td>
+              <td><code>Auth\LoginController</code>, <code>RegisterController</code>, <code>ForgotPasswordController</code>, <code>ResetPasswordController</code></td>
+              <td>Jinran Lin (300395016)</td>
+            </tr>
+            <tr>
+              <td>Support classes</td>
+              <td>Form Requests, <code>IsAdmin</code>, <code>RecipeApiService</code>, <code>FoodCatalog</code></td>
+              <td>Jinran Lin (300395016)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="extensions">
+        <h2>6. Extensions and Third-Party API</h2>
+        <p>The main extension is the Spoonacular recipe API. We call its <code>complexSearch</code> endpoint through <code>RecipeApiService</code>, using an API key from <code>.env</code>. We only keep four fields from the response: title, image, instruction notes and source URL. The request has an eight-second timeout, and results are cached for ten minutes so the same search does not call the API again and again.</p>
+        <p>Other extensions are <code>laravel/ui</code>, Laravel HTTP Client, Laravel Cache, Form Requests, custom admin middleware and Vite. They are not fancy, but they make the project behave more like a real web app.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Extension</th>
+              <th>What it does here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Spoonacular <code>complexSearch</code> API</td>
+              <td>Returns a recipe title, preview image, notes and source URL for a seed dish name.</td>
+            </tr>
+            <tr>
+              <td>Laravel HTTP Client</td>
+              <td>Sends the API request with a key, query string and timeout.</td>
+            </tr>
+            <tr>
+              <td>Laravel Cache</td>
+              <td>Keeps each recipe result for ten minutes.</td>
+            </tr>
+            <tr>
+              <td>laravel/ui 4.x</td>
+              <td>Gives us Bootstrap auth views, controllers and routes.</td>
+            </tr>
+            <tr>
+              <td>Vite and laravel-vite-plugin</td>
+              <td>Builds the front-end assets.</td>
+            </tr>
+            <tr>
+              <td>Form Requests and admin middleware</td>
+              <td>Keep validation and admin access checks outside the main controller logic.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          <p><strong>Quick note.</strong> The real API key stays in <code>.env</code>. Only a placeholder is kept in <code>.env.example</code>. If the key is missing, the app uses a local suggestion instead of an error page.</p>
+        </div>
+      </section>
+
+      <section id="conclusion">
+        <h2>7. Conclusion</h2>
+        <p>Overall, Family Meal Planner covers the required pieces: three linked entities, CRUD pages, login and roles, an admin area, validation, useful seed data and a third-party recipe API. It is small enough to explain in a short demo, but complete enough to show how a Laravel app fits together.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
